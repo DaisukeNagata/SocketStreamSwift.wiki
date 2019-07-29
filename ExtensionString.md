@@ -1,5 +1,33 @@
 ### [ExtensionString](https://github.com/daisukenagata/SocketStreamSwift/blob/master/SocketStreamSwift/Classes/ExtensionString.swift)
+# Engrish
+### Format the characters.
+``` 
+\n = Line feed
+\r = Carriage return
+\0 = null character
+ func replacing() -> String {
+        return self.replacingOccurrences(of: "\n", with: "")
+            .replacingOccurrences(of: "\r", with: "")
+            .replacingOccurrences(of: "\0", with: "")
+    }
+```
 
+### Create base64 String type.
+``` 
+func sha1Base64() -> String {
+　　　　 // SHA-1 generates a 160-bit (20-byte) hash value
+        var data = self.data(using: String.Encoding.utf8)!
+        var digest = [UInt8](repeating: 0, count:Int(CC_SHA1_DIGEST_LENGTH))
+　　　　　// withUnsafeBytes Convert to fixed-length type object
+        data.withUnsafeBytes {
+            _ = CC_SHA1($0.baseAddress, CC_LONG(data.count), &digest)
+        }
+        // The hash value of SHA-1 is returned as base64EncodedString by CC_SHA1 method.
+        return Data.init(digest).base64EncodedString()
+    }
+``` 
+
+# Japanese
 ### 文字の整形します。
 
 ``` 
