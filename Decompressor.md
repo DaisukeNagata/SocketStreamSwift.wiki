@@ -1,5 +1,5 @@
 
-### [Decompressorクラス](https://github.com/daisukenagata/SocketStreamSwift/blob/master/SocketStreamSwift/Classes/Decompressor.swift)
+### [Decompressor](https://github.com/daisukenagata/SocketStreamSwift/blob/master/SocketStreamSwift/Classes/Decompressor.swift)
 # English
 ```
 In the SocketStreamSwiftm library,
