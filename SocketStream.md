@@ -74,7 +74,7 @@ private func processDequeue() {}
 private func processCheck(_ buffer: UnsafePointer<UInt8>, bufferLen: Int) -> Int {
 ```
 
-### Validatを行い必要な返却値を返します。
+### bufferの整形を行い鍵の判定します。
 ```
 private func processValidate(_ buffer: UnsafePointer<UInt8>, bufferLen: Int) -> Int {
   // bufferの整形を行います。
@@ -93,4 +93,14 @@ private func processValidate(_ buffer: UnsafePointer<UInt8>, bufferLen: Int) -> 
 
 　return 0
 }
+```
+
+### Decompressorクラスのdecompressを作成して、NSMutableDataを作成、メソッドをコールします。
+```
+private func processOneRawMessage(inBuffer buffer: UnsafeBufferPointer<UInt8>) {}
+```
+
+### SocketStreamDelegateに通知します。
+``` 
+private func processResponse(_ mutableBuffer: NSMutableData) {}
 ```
