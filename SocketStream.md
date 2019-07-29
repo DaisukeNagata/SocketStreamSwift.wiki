@@ -106,7 +106,7 @@ private func processOneRawMessage(inBuffer buffer: UnsafeBufferPointer<UInt8>) {
 private func processResponse(_ mutableBuffer: NSMutableData) {}
 ```
 
-# Japanese
+# Japanease
 ### URLとPortの設定をします。
 ### Observerを設定して、アプリのバックグラウンドとフォアグラウンドを検知します。
 ``` 
