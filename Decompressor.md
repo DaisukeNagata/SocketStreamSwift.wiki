@@ -11,7 +11,8 @@ UnsafePointer<UInt8>型を入力されたData型にキャストする処理を�
 private var strm = z_stream()
 
 gzip 形式の圧縮・伸長のついて、inflateInit2() 関数を使用して復号化のメソッドを使用する準備をします。
--CInt(compressionState.serverMaxWindowBits)のような負数を入れると余計なデータが出力されません。ヘッダも付かずにチェックサム計算も省かれます。zipのように互換性のないファイル構造でも、データ部分の圧縮と解凍にzlibを利用出来るようになります。
+-CInt(compressionState.serverMaxWindowBits)のような負数を入れると余計なデータが出力されません。
+ヘッダも付かずにチェックサム計算も省かれます。データ部分の圧縮と解凍にzlibを利用出来ます。
 inflateInit2_(&strm, -CInt(compressionState.serverMaxWindowBits), ZLIB_VERSION, Int32(MemoryLayout<z_stream>.size))
 ```
 
