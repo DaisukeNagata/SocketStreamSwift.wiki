@@ -27,7 +27,7 @@ func sha1Base64() -> String {
     }
 ``` 
 
-# Japanese
+# Japanease
 ### 文字の整形します。
 
 ``` 
