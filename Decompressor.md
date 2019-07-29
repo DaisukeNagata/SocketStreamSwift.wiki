@@ -66,7 +66,7 @@ let byteCount = buffer.count - Int(strm.avail_out)
 It is set as an argument in the append function using the inout function.
 out.append(buffer, count: byteCount)
 ```
-# Japanese
+# Japanease
 ```
 SocketStreamSwiftmライブラリーでは、
 
