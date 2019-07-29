@@ -1,5 +1,5 @@
 ### [ExtensionString](https://github.com/daisukenagata/SocketStreamSwift/blob/master/SocketStreamSwift/Classes/ExtensionString.swift)
-# Engrish
+# English
 ### Format the characters.
 ``` 
 \n = Line feed
