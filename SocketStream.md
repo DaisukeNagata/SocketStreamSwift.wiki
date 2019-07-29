@@ -69,4 +69,7 @@ private func processInputStream() {}
 ```
 private func processDequeue() {}
 ```
-
+### Validatを行い必要な返却値を返します。
+```
+private func processCheck(_ buffer: UnsafePointer<UInt8>, bufferLen: Int) -> Int {
+```
