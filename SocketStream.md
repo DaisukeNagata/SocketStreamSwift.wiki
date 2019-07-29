@@ -73,3 +73,24 @@ private func processDequeue() {}
 ```
 private func processCheck(_ buffer: UnsafePointer<UInt8>, bufferLen: Int) -> Int {
 ```
+
+### Validatを行い必要な返却値を返します。
+```
+private func processValidate(_ buffer: UnsafePointer<UInt8>, bufferLen: Int) -> Int {
+  // bufferの整形を行います。
+  guard let str = String(data: Data(bytes: buffer, count: bufferLen), encoding: .utf8) else { return -1 }
+  let splitArr = str.components(separatedBy: "\r\n")
+  // splitArrの判定を行い、処理
+  splitArr.forEach { st in ...
+
+  // Decompressorクラスの初期化
+  compressionState.decompressor = Decompressor()
+
+  //鍵の判定
+  let sha = "\(Wss.headerSecKey)258EAFA5-E914-47DA-95CA-C5AB0DC85B11".sha1Base64()
+  let acceptKey = headers[Wss.headerAccept.lowercased()]
+  guard sha == acceptKey ?? "" else { return -1 }
+
+　return 0
+}
+```
