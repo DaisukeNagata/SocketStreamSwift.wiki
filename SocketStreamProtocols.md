@@ -1,14 +1,15 @@
 ### [SocketStreamProtocols](https://github.com/daisukenagata/SocketStreamSwift/blob/master/SocketStreamSwift/Classes/SocketStreamProtocols.swift)
-### localhostなど、テスト環境でWebSocket通信を確認するメソッドです。
+# English
+### A method to check WebSocket communication in a test environment, such as localhost.
 ```
 public protocol MessageInputDelegate { func sendMessage(message: String) }
 ```
-### Streamの返却する値を受け取ります。
+### Receives the return value of Stream.
 ```
 public protocol SocketStreamDelegate: class { func receivedMessage(message: Message) }
 ```
 
-### 読み書きの関数、StreamのStopを設定します。
+### Set the read / write function, Stream Stop.
 ```
 public protocol ReadAndWriteToSocket: class {
     func read() ->Data?
@@ -20,7 +21,7 @@ public protocol ReadAndWriteToSocket: class {
 }
 ```
 
-### Streamの接続エラー状態を通知します。
+### Reports Stream connection error status.
 ```
 public protocol ErrorUnconnected: class { func errorOccurred() }
 ```
