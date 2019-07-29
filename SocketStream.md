@@ -1,0 +1,72 @@
+### [SocketStream](https://github.com/daisukenagata/SocketStreamSwift/blob/master/SocketStreamSwift/Classes/SocketStream.swift)
+
+### URLとPortの設定をします。
+### Observerを設定して、アプリのバックグラウンドとフォアグラウンドを検知します。
+``` 
+   public init(url: URL, hostNumber: UInt32) {}
+```
+
+
+### readStreamとwriteStreamの設定を実施します。
+```
+ public func networkAccept() {}
+```
+
+### readStreamとwriteStreamの設定をクリアーします。
+```
+ public func cleanup() {}
+```
+
+###  Observerを設定して、アプリのバックグラウンドとフォアグラウンドを検知した場合に呼ばれます。
+```
+ public func changedAppStatus(_ notification: Notification) {}
+```
+
+###  WebSocetProtocolで規定headerの設定を実施します。
+```
+ public func httpBodySetting()
+```
+
+### ランダムのUUIDをbase64EncodedStringします。
+```
+ private func generateWebSocketKey() -> String {}
+```
+
+### 書き込み用のデータを設定、書き込みを実施します。
+```
+ private func dequeueWrite(data: Data) {}
+ // 論理和（OR）計算 Wss.FinMask | Wss.textFrame
+ let firstByte: UInt8 = Wss.FinMask | Wss.textFrame
+ // NSMutableDataの設定
+ let dataLength = data.count
+ let frame = NSMutableData(capacity: dataLength + Wss.maxReadLength)
+　// UnsafeMutableRawPointerの作成
+　let buffer = UnsafeMutableRawPointer(frame!.mutableBytes).assumingMemoryBound(to: UInt8.self)
+　// 代入
+  buffer[0] = firstByte
+  buffer[1] = CUnsignedChar(dataLength)
+  buffer[1] |= Wss.FinMask
+
+  let maskKey = UnsafeMutablePointer<UInt8>(buffer + offset)
+  offset += MemoryLayout<UInt32>.size
+  
+  for i in 0..<dataLength {
+      // ビットXOR  排他的論理和 ^
+      buffer[offset] = data[i] ^ maskKey[i % MemoryLayout<UInt32>.size]
+      offset += 1
+  }
+
+  let writeBuffer = UnsafeRawPointer(frame!.bytes).assumingMemoryBound(to: UInt8.self)
+  self.write(Data(bytes: writeBuffer, count: offset))
+```
+
+### 読み込み用のデータを設定、デキューの呼び出します。
+```
+private func processInputStream() {}
+```
+
+### 接続状態を確認、接続状態でメソッド呼び出し、返却値を得ます。
+```
+private func processDequeue() {}
+```
+
