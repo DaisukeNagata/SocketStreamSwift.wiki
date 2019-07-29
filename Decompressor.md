@@ -1,5 +1,72 @@
 
 ### [Decompressorクラス](https://github.com/daisukenagata/SocketStreamSwift/blob/master/SocketStreamSwift/Classes/Decompressor.swift)
+# Englesh
+```
+In the SocketStreamSwiftm library,
+
+Processing to cast UnsafePointer <UInt8> type to the input Data type is performed.
+```
+
+### Create structure of z_stream
+```
+// Prepare gzip compression / decompression using the inflateInit2 () function to use the decryption method.
+// If you enter a negative number such as -CInt (compressionState.serverMaxWindowBits), extra data will not be output.
+// The checksum calculation is also omitted without the header. You can use zlib to compress and decompress the data part.
+
+private var strm = z_stream()
+inflateInit2_(&strm, -CInt(compressionState.serverMaxWindowBits), ZLIB_VERSION,Int32(MemoryLayout<z_stream>.size))
+```
+
+
+### Set the character buffer with the first try decompress
+```
+try decompress(bytes: bytes, count: count, out: &decompressed)
+```
+ 
+### The second time is reset with the initialization value of UInt8.
+```
+let tail:[UInt8] = [0x00, 0x00, 0xFF, 0xFF]
+
+try decompress(bytes: tail, count: tail.count, out: &decompressed)
+```
+
+
+### Set the remaining amount of input pointer and input data, and the remaining amount of output pointer and output buffer.
+```
+Input pointer
+
+strm.next_in = UnsafeMutablePointer<UInt8>(mutating: bytes)
+
+Remaining amount of input data
+
+strm.avail_in = CUnsignedInt(count)
+
+Output pointer
+
+strm.next_out = UnsafeMutablePointer<UInt8>(&buffer)
+
+Output buffer remaining capacity
+
+strm.avail_out = CUnsignedInt(buffer.count)
+```
+
+### Implement the decryption function inflate.
+```
+let res = inflate(&strm, 0)
+
+If it matches Z_OK, function processing will be successful.
+
+guard res == Z_OK else { return }
+```
+
+### byteCountをappend
+```
+UnsafePointer <UInt8> A correct byteCount is created by using Int (strm. Avail_out) (remaining capacity of output buffer) for the count number of pointers.
+let byteCount = buffer.count - Int(strm.avail_out)
+It is set as an argument in the append function using the inout function.
+out.append(buffer, count: byteCount)
+```
+# Japanese
 ```
 SocketStreamSwiftmライブラリーでは、
 
