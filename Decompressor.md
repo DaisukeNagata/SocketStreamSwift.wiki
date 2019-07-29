@@ -59,7 +59,7 @@ If it matches Z_OK, function processing will be successful.
 guard res == Z_OK else { return }
 ```
 
-### byteCountをappend
+### append byteCount
 ```
 UnsafePointer <UInt8> A correct byteCount is created by using Int (strm. Avail_out) (remaining capacity of output buffer) for the count number of pointers.
 let byteCount = buffer.count - Int(strm.avail_out)
