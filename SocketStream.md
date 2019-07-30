@@ -7,20 +7,14 @@
    public init(url: URL, hostNumber: UInt32) {}
 ```
 
+### Called when you set the Observer to detect the background and foreground of the app.
+```
+ public func changedAppStatus(_ notification: Notification) {}
+```
 
 ### Implement settings for readStream and writeStream.
 ```
  public func networkAccept() {}
-```
-
-### Clear the readStream and writeStream settings.
-```
- public func cleanup() {}
-```
-
-### Called when you set the Observer to detect the background and foreground of the app.
-```
- public func changedAppStatus(_ notification: Notification) {}
 ```
 
 ### Set the prescribed header in WebSocetProtocol.
@@ -28,9 +22,9 @@
  public func httpBodySetting()
 ```
 
-### Base64EncodedString the random UUID.
+### Clear the readStream and writeStream settings.
 ```
- private func generateWebSocketKey() -> String {}
+ public func cleanup() {}
 ```
 
 ### Set the data for writing and execute writing.
@@ -113,20 +107,14 @@ private func processResponse(_ mutableBuffer: NSMutableData) {}
    public init(url: URL, hostNumber: UInt32) {}
 ```
 
+###  Observerを設定して、アプリのバックグラウンドとフォアグラウンドを検知した場合に呼ばれます。
+```
+ public func changedAppStatus(_ notification: Notification) {}
+```
 
 ### readStreamとwriteStreamの設定を実施します。
 ```
  public func networkAccept() {}
-```
-
-### readStreamとwriteStreamの設定をクリアーします。
-```
- public func cleanup() {}
-```
-
-###  Observerを設定して、アプリのバックグラウンドとフォアグラウンドを検知した場合に呼ばれます。
-```
- public func changedAppStatus(_ notification: Notification) {}
 ```
 
 ###  WebSocetProtocolで規定headerの設定を実施します。
@@ -134,9 +122,9 @@ private func processResponse(_ mutableBuffer: NSMutableData) {}
  public func httpBodySetting()
 ```
 
-### ランダムのUUIDをbase64EncodedStringします。
+### readStreamとwriteStreamの設定をクリアーします。
 ```
- private func generateWebSocketKey() -> String {}
+ public func cleanup() {}
 ```
 
 ### 書き込み用のデータを設定、書き込みを実施します。
