@@ -27,34 +27,6 @@
  public func cleanup() {}
 ```
 
-### Set the data for writing and execute writing.
-```
- private func dequeueWrite(data: Data) {}
- // Logical disjunction (OR) calculation Wss.FinMask | Wss.textFrame
- let firstByte: UInt8 = Wss.FinMask | Wss.textFrame
- // NSMutableData settings
- let dataLength = data.count
- let frame = NSMutableData(capacity: dataLength + Wss.maxReadLength)
-　// Create UnsafeMutableRawPointer
-　let buffer = UnsafeMutableRawPointer(frame!.mutableBytes).assumingMemoryBound(to: UInt8.self)
-　// Substitution
-  buffer[0] = firstByte
-  buffer[1] = CUnsignedChar(dataLength)
-  buffer[1] |= Wss.FinMask
-
-  let maskKey = UnsafeMutablePointer<UInt8>(buffer + offset)
-  offset += MemoryLayout<UInt32>.size
-  
-  for i in 0..<dataLength {
-      // Bit XOR Exclusive OR ^
-      buffer[offset] = data[i] ^ maskKey[i % MemoryLayout<UInt32>.size]
-      offset += 1
-  }
-
-  let writeBuffer = UnsafeRawPointer(frame!.bytes).assumingMemoryBound(to: UInt8.self)
-  self.write(Data(bytes: writeBuffer, count: offset))
-```
-
 ### Set the data for reading, call dequeue.
 ```
 private func processInputStream() {}
@@ -125,34 +97,6 @@ private func processResponse(_ mutableBuffer: NSMutableData) {}
 ### readStreamとwriteStreamの設定をクリアーします。
 ```
  public func cleanup() {}
-```
-
-### 書き込み用のデータを設定、書き込みを実施します。
-```
- private func dequeueWrite(data: Data) {}
- // 論理和（OR）計算 Wss.FinMask | Wss.textFrame
- let firstByte: UInt8 = Wss.FinMask | Wss.textFrame
- // NSMutableDataの設定
- let dataLength = data.count
- let frame = NSMutableData(capacity: dataLength + Wss.maxReadLength)
-　// UnsafeMutableRawPointerの作成
-　let buffer = UnsafeMutableRawPointer(frame!.mutableBytes).assumingMemoryBound(to: UInt8.self)
-　// 代入
-  buffer[0] = firstByte
-  buffer[1] = CUnsignedChar(dataLength)
-  buffer[1] |= Wss.FinMask
-
-  let maskKey = UnsafeMutablePointer<UInt8>(buffer + offset)
-  offset += MemoryLayout<UInt32>.size
-  
-  for i in 0..<dataLength {
-      // ビットXOR  排他的論理和 ^
-      buffer[offset] = data[i] ^ maskKey[i % MemoryLayout<UInt32>.size]
-      offset += 1
-  }
-
-  let writeBuffer = UnsafeRawPointer(frame!.bytes).assumingMemoryBound(to: UInt8.self)
-  self.write(Data(bytes: writeBuffer, count: offset))
 ```
 
 ### 読み込み用のデータを設定、デキューの呼び出します。
