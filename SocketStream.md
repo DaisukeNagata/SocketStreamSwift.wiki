@@ -71,6 +71,20 @@ private func processOneRawMessage(inBuffer buffer: UnsafeBufferPointer<UInt8>) {
 ``` 
 private func processResponse(_ mutableBuffer: NSMutableData) {}
 ```
+### Read / write and reconnect interface
+``` 
+extension SocketStream: ReadAndWriteToSocket {}
+```
+
+### Local host interface
+``` 
+extension SocketStream {}
+```
+
+### Error sponsor interface
+``` 
+extension SocketStream: ErrorUnconnected {}
+```
 
 # Japanease
 ### URLとPortの設定をします。
@@ -142,4 +156,19 @@ private func processOneRawMessage(inBuffer buffer: UnsafeBufferPointer<UInt8>) {
 ### SocketStreamDelegateに通知します。
 ``` 
 private func processResponse(_ mutableBuffer: NSMutableData) {}
+```
+
+### 読み書きおよび再接続のインターフェース
+``` 
+extension SocketStream: ReadAndWriteToSocket {}
+```
+
+### ローカルホストのインターフェース
+``` 
+extension SocketStream {}
+```
+
+### エラーレスポンスのインターフェース
+``` 
+extension SocketStream: ErrorUnconnected {}
 ```
