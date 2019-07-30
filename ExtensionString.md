@@ -27,6 +27,14 @@ func sha1Base64() -> String {
     }
 ``` 
 
+### Base64EncodedString the random UUID.
+```
+func generateWebSocketKey() -> String {
+        let data = NSUUID().uuidString.data(using: String.Encoding.utf8)
+        let baseKey = data?.base64EncodedString(options: NSData.Base64EncodingOptions(rawValue: 0)) ?? ""
+        return baseKey
+    }
+```
 # Japanease
 ### 文字の整形します。
 
@@ -55,3 +63,12 @@ func sha1Base64() -> String {
         return Data.init(digest).base64EncodedString()
     }
 ``` 
+
+### ランダムのUUIDをbase64EncodedStringします。
+```
+func generateWebSocketKey() -> String {
+        let data = NSUUID().uuidString.data(using: String.Encoding.utf8)
+        let baseKey = data?.base64EncodedString(options: NSData.Base64EncodingOptions(rawValue: 0)) ?? ""
+        return baseKey
+    }
+```
